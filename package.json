@@ -1,0 +1,54 @@
+{
+  "name": "luma-studio",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "concurrently -k -n api,web \"tsx watch src/index.ts\" \"vite\"",
+    "start": "node --enable-source-maps .build/index.mjs",
+    "build": "tsc --noEmit && vite build && node scripts/build-server.mjs",
+    "typecheck": "tsc --noEmit",
+    "migrate": "node scripts/migrate.mjs",
+    "test": "node --import tsx --test --test-concurrency=1 test/*.test.ts"
+  },
+  "dependencies": {
+    "@aws-sdk/client-s3": "3.1018.0",
+    "@fontsource-variable/inter": "^5.2.5",
+    "@fontsource/cormorant-garamond": "^5.2.5",
+    "@koa/router": "^15.5.0",
+    "@tanstack/react-query": "^5.100.10",
+    "@trpc/client": "^11.17.0",
+    "@trpc/react-query": "^11.17.0",
+    "@trpc/server": "^11.17.0",
+    "jose": "^6.0.11",
+    "koa": "^3.2.0",
+    "koa-static": "^5.0.0",
+    "lucide-react": "1.28.0",
+    "pg": "^8.23.1",
+    "react": "^19.2.6",
+    "react-aria-components": "1.22.1",
+    "react-dom": "^19.2.6",
+    "zod": "^4.4.3"
+  },
+  "devDependencies": {
+    "@types/koa": "^3.0.2",
+    "@types/koa-static": "^4.0.4",
+    "@types/node": "^25.7.0",
+    "@types/pg": "^8.23.1",
+    "@types/react": "^19.2.14",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^4",
+    "concurrently": "^9.1.2",
+    "esbuild": "0.28.2",
+    "tsx": "4.22.4",
+    "typescript": "^5.9.3",
+    "vite": "^6"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "esbuild"
+    ]
+  }
+}
